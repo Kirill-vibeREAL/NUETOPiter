@@ -1,0 +1,14 @@
+// Прослойка веб-версии: распаковывает сжатые файлы на лету, показывает загрузку, заметку (N) отдаёт картинкой
+(()=>{const V='0149acf0',NEED=91134960,F=window.fetch.bind(window),wait=t=>new Promise(r=>setTimeout(r,t));let got=0,started=false;
+const show=n=>{got+=n;if(started)return;const l=document.querySelector('#ld'),p=document.querySelector('#pl');if(!l||!p)return;if(!p.hidden){started=true;return}l.textContent=got<NEED*.99?`Загружаю район… ${(got/1e6).toFixed(0)} из ${(NEED/1e6).toFixed(0)} МБ`:'Собираю район…'};
+async function load(u,o){const r=await F(u.pathname+'?v='+V,{signal:o?.signal});if(!r.ok)throw new Error(u.pathname+' '+r.status);const R=r.body.getReader(),P=[];for(;;){const{done,value}=await R.read();if(done)break;P.push(value);show(value.length)}
+ const b=new Blob(P),m=new Uint8Array(await b.slice(0,2).arrayBuffer());return new Response(await(m[0]==31&&m[1]==139?new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))):new Response(b)).arrayBuffer())}
+const KEY='kolomna_web_notes',notes=()=>{try{return JSON.parse(localStorage[KEY]||'[]')}catch{return[]}},js=d=>new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json'}});
+async function note(o){if(o?.method!='POST')return js(notes());const{img,...d}=JSON.parse(o.body),L=notes();d.n=L.length+1;d.status='новая';const i=new Image();i.src=img;await i.decode();const c=document.createElement('canvas'),x=c.getContext('2d'),fs=20,W=c.width=i.width;x.font=`${fs}px system-ui`;
+ const T=[];for(const s of[...d.text.split('\n'),`${d.street||''} · место ${d.at?.join(', ')||'?'} · игрок ${d.rider.join(', ')}`,`камера x=${d.cam.x} y=${d.cam.y} h=${d.cam.h} азимут=${d.cam.az} наклон=${d.cam.pitch} fov=${d.cam.fov} · версия ${V}`]){let l='';for(const w of s.split(/(?<=\s)/)){if(l&&x.measureText(l+w).width>W-32){T.push(l);l=''}l+=w}T.push(l)}
+ c.height=i.height+T.length*28+24;x.fillStyle='#10181d';x.fillRect(0,0,W,c.height);x.drawImage(i,0,0);x.font=`${fs}px system-ui`;x.fillStyle='#fff';T.forEach((s,k)=>x.fillText(s,16,i.height+32+k*28));
+ const a=document.createElement('a'),u=URL.createObjectURL(await new Promise(r=>c.toBlob(r,'image/jpeg',.9)));a.href=u;a.download=`kolomna_zametka_${d.n}.jpg`;a.click();setTimeout(()=>URL.revokeObjectURL(u),3e4);try{localStorage[KEY]=JSON.stringify([...L,d])}catch{}
+ setTimeout(()=>{const s=document.querySelector('#ns');if(s)s.textContent='Картинка с заметкой скачана, пришлите её автору игры'},150);return js(d)}
+window.fetch=async(q,o)=>{const u=new URL(q instanceof Request?q.url:q,location.href);if(u.protocol=='blob:'||u.origin!=location.origin)return F(q,o);if(/\/zametki$/.test(u.pathname))return note(o);if(!/\.(bin|json|hdr|glb)$/.test(u.pathname))return F(q,o);
+ for(let k=0;;k++)try{return await load(u,q instanceof Request?q:o)}catch(e){if(k==3)throw e;await wait(1500*(k+1))}};
+})();

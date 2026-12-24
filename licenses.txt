@@ -1,0 +1,23 @@
+Карта: © участники OpenStreetMap, ODbL, https://www.openstreetmap.org/copyright
+Материалы и небо: Poly Haven, CC0
+Движок: three.js, MIT, © three.js authors
+Прохожие: Microsoft Rocketbox Avatar Library, MIT, © Microsoft Corporation, https://github.com/microsoft/Microsoft-Rocketbox (модели уменьшены, позы посчитаны заранее)
+
+Машины (Sketchfab, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/; модели изменены: облегчены):
+- Transit Van, dani-satellite, https://sketchfab.com/3d-models/4d7e7de43c6149448d13881f06e903d5
+- Kiri '10 - Low poly model, DanielZhabotinsky, https://sketchfab.com/3d-models/7fd6e15785fa4aa9bfd6e31eb7c97ba6
+- LADA Priora VAZ-2170, Okopchi, https://sketchfab.com/3d-models/4c67aa9408564f989460878c374dcb0f
+- Lowpoly Generic SUV, mk2design, https://sketchfab.com/3d-models/edc994ad28ed438cb365c0e0389ac177
+- Renault Logan 2004, goooddenis, https://sketchfab.com/3d-models/e4f9463f6e004b90bb977d12f6375b9c
+- BMW Serie 1 2010, Max-7215, https://sketchfab.com/3d-models/757bc6c49d894ece85a6950c0a7fbb67
+- Generic passenger car pack, comrade1280, https://sketchfab.com/3d-models/20f9af9b8a404d5cb022ac6fe87f21f5
+- Daewoo - Nexia\Cielo, vsevolod_smoki, https://sketchfab.com/3d-models/90006f59fd594d2b95f1469f651491f1
+- VAZ-2104 FREE, vsevolod_smoki, https://sketchfab.com/3d-models/ba563a31b4754a66a5f0e7f893145922
+
+MIT License (three.js, Microsoft Rocketbox)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
