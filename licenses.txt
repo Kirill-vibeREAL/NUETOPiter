@@ -2,6 +2,7 @@
 Материалы и небо: Poly Haven, CC0
 Движок: three.js, MIT, © three.js authors
 Прохожие: Microsoft Rocketbox Avatar Library, MIT, © Microsoft Corporation, https://github.com/microsoft/Microsoft-Rocketbox (модели уменьшены, позы посчитаны заранее)
+Онлайн: Trystero, MIT, © Dan Motzenbecker, https://github.com/dmotz/trystero; noble-*, MIT, © Paul Miller
 
 Машины (Sketchfab, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/; модели изменены: облегчены):
 - Transit Van, dani-satellite, https://sketchfab.com/3d-models/4d7e7de43c6149448d13881f06e903d5
@@ -14,7 +15,7 @@
 - Daewoo - Nexia\Cielo, vsevolod_smoki, https://sketchfab.com/3d-models/90006f59fd594d2b95f1469f651491f1
 - VAZ-2104 FREE, vsevolod_smoki, https://sketchfab.com/3d-models/ba563a31b4754a66a5f0e7f893145922
 
-MIT License (three.js, Microsoft Rocketbox)
+MIT License (three.js, Microsoft Rocketbox, Trystero, noble)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
