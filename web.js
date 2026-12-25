@@ -1,5 +1,5 @@
 // Прослойка веб-версии: распаковывает сжатые файлы на лету, показывает загрузку, заметку (N) отдаёт картинкой
-(()=>{const V='0149acf0',NEED=91134960,F=window.fetch.bind(window),wait=t=>new Promise(r=>setTimeout(r,t));let got=0,started=false;
+(()=>{const V='845a374d',NEED=106681006,F=window.fetch.bind(window),wait=t=>new Promise(r=>setTimeout(r,t));let got=0,started=false;
 const show=n=>{got+=n;if(started)return;const l=document.querySelector('#ld'),p=document.querySelector('#pl');if(!l||!p)return;if(!p.hidden){started=true;return}l.textContent=got<NEED*.99?`Загружаю район… ${(got/1e6).toFixed(0)} из ${(NEED/1e6).toFixed(0)} МБ`:'Собираю район…'};
 async function load(u,o){const r=await F(u.pathname+'?v='+V,{signal:o?.signal});if(!r.ok)throw new Error(u.pathname+' '+r.status);const R=r.body.getReader(),P=[];for(;;){const{done,value}=await R.read();if(done)break;P.push(value);show(value.length)}
  const b=new Blob(P),m=new Uint8Array(await b.slice(0,2).arrayBuffer());return new Response(await(m[0]==31&&m[1]==139?new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))):new Response(b)).arrayBuffer())}
